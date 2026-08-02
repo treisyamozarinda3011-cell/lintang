@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0f0f0f;
+  --foreground: #ededed;
+  --ferrari-red: #E32636;
+  --racing-yellow: #fde047; /* Tailwind yellow-300 */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-racing-red: #E32636;
+  --color-racing-red-dark: #b91d2c;
+  --color-racing-yellow: #fde047;
+  --color-racing-black: #111111;
+  --color-racing-gray: #222222;
+  
+  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: var(--font-oswald), sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Utilities */
+.f1-text {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+.skew-box {
+  transform: skewX(-15deg);
+}
+
+.unskew-content {
+  transform: skewX(15deg);
+}
+
+.red-gradient {
+  background: linear-gradient(180deg, rgba(227,38,54,0.1) 0%, rgba(17,17,17,1) 100%);
+}
+
+.photo-glow {
+  box-shadow: 0 0 20px rgba(227,38,54,0.3);
+}
+
+/* Carousel transitions */
+.carousel-container {
+  display: flex;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  height: 100%;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 80px; /* Space for bottom nav */
+  padding-bottom: max(80px, env(safe-area-inset-bottom));
+}
+
+/* Scrollbar hiding */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
 }
